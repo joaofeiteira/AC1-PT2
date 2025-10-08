@@ -1,0 +1,35 @@
+<div class="produtos-container">
+    <h1 class="text-center mb-5">Listagem de Produtos</h1>
+
+    <div *ngIf="produtos.length === 0" class="alert alert-warning text-center">
+        Nenhum produto disponível no momento
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" *ngFor="let produto of produtos">
+            <div class="card h-100 pricing-card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="card-title text-muted text-uppercase mb-3">{{ produto.nome }}</h5>
+                    <h1 class="display-5 mb-4">
+                        R$ {{ produto.preco }}
+                    </h1>
+                    <p class="text-muted mb-4">{{ produto.descricao }}</p>
+                    <div class="mb-4">
+                        <span class="badge" 
+                              [ngClass]="produto.emEstoque ? 'bg-success' : 'bg-danger'">
+                            <i class="bi" [ngClass]="produto.emEstoque ? 'bi-check-circle' : 'bi-x-circle'"></i>
+                            {{ produto.emEstoque ? 'Em estoque' : 'Fora de estoque' }}
+                        </span>
+                    </div>
+                    <button class="btn btn-lg w-100 mt-3" 
+                            [disabled]="!produto.emEstoque"
+                            [ngClass]="produto.emEstoque ? 'btn-primary' : 'btn-secondary'"
+                            [ngStyle]="{'cursor': produto.emEstoque ? 'pointer' : 'not-allowed'}"
+                            (click)="comprarProduto(produto.id)">
+                        {{ produto.emEstoque ? 'Comprar Agora' : 'Não Disponível' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

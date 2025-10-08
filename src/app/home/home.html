@@ -1,0 +1,10 @@
+<div class="home" style="text-align: center; margin-top: 20px;">
+  <h1>AC1 - Parte 2 Angular</h1>
+
+<div class="text-center my-3">
+    <button (click)="toggleBanner()" class="btn btn-primary">Mostrar/Ocultar Banner</button>
+</div>
+
+<div *ngIf="showBanner" class="alert alert-success text-center" role="alert">
+    Promoção: Frete grátis para compras acima de R$ 100,00!
+</div>

@@ -1,0 +1,49 @@
+.navbar {
+  display: flex;
+  justify-content: center; /* Centraliza o conteúdo do nav */
+  align-items: center;
+  width: 100%; /* Garante que o nav ocupe toda a largura */
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-bottom: 3px solid #1e3c72;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 25px;
+  transition: all 0.3s ease-in-out;
+}
+
+.nav-menu li a:hover {
+  background-color: #ffffff;
+  color: #1e3c72;
+  border-color: #1e3c72;
+}
+
+.nav-menu li a.active {
+  background-color: #2a5298;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.container {
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
